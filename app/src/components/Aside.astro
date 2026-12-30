@@ -1,0 +1,37 @@
+---
+// 右の欄(自己紹介、カテゴリ、固定の記事)。狭い画面では本文の下に出る
+import Icon from './Icon.astro';
+import { getPosts, categoriesOf } from '../lib/content';
+import { categoryIcon } from '../lib/icons';
+import { SITE } from '../lib/site.mjs';
+
+const posts = await getPosts();
+const categories = categoriesOf(posts);
+const pinned = posts.filter((p) => p.data.pinned);
+---
+<aside class="side">
+  <section class="about">
+    <img src="/favicon192x192.jpg" alt="" width="60" height="60" />
+    <p>{SITE.description}</p>
+  </section>
+  <nav class="cat-tiles" aria-label="カテゴリ">
+    {categories.map((c) => (
+      <a href={`/categories/${c.slug}`}>
+        <Icon name={categoryIcon(c.name)} size={26} />
+        <span>{c.name}</span>
+        <small>{c.posts.length}</small>
+      </a>
+    ))}
+    <a href="/">
+      <Icon name="all" size={26} />
+      <span>すべて</span>
+      <small>{posts.length}</small>
+    </a>
+  </nav>
+  {pinned.length > 0 && (
+    <section class="pinned">
+      <h2 aria-label="固定の記事"><Icon name="pin" /></h2>
+      <ul>{pinned.map((p) => <li><a href={`/${p.id}`}>{p.data.title}</a></li>)}</ul>
+    </section>
+  )}
+</aside>

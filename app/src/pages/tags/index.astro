@@ -1,17 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { getPosts, tagsOf, categoriesOf } from '../../lib/content';
+import { categoryIcon } from '../../lib/icons';
 const posts = await getPosts();
 const tags = tagsOf(posts);
 const categories = categoriesOf(posts);
 ---
 <Base title="タグ">
-  <h1 class="page-title">カテゴリ</h1>
-  <ul class="chips" style="margin-bottom:32px">
-    {categories.map((c) => <li><a class="chip cat" href={`/categories/${c.slug}`}>{c.name}<small>{c.posts.length}</small></a></li>)}
-  </ul>
-  <h1 class="page-title">タグ</h1>
-  <ul class="chips">
-    {tags.map((t) => <li><a class="chip" href={`/tags/${t.slug}`}>#{t.name}<small>{t.posts.length}</small></a></li>)}
-  </ul>
+  <div class="panel page">
+    <h1 class="page-title">カテゴリ</h1>
+    <ul class="chips" style="margin-bottom:36px">
+      {categories.map((c) => <li><a class="chip" href={`/categories/${c.slug}`}><Icon name={categoryIcon(c.name)} size={18} />{c.name}<small>{c.posts.length}</small></a></li>)}
+    </ul>
+    <h1 class="page-title">タグ</h1>
+    <ul class="chips">
+      {tags.map((t) => <li><a class="chip" href={`/tags/${t.slug}`}>{t.name}<small>{t.posts.length}</small></a></li>)}
+    </ul>
+  </div>
 </Base>

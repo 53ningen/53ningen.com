@@ -6,4 +6,4 @@ export async function getStaticPaths() {
 }
 const { name, slug, posts } = Astro.props;
 ---
-<GroupPage heading={name} base={`/categories/${slug}`} posts={posts} />
+<GroupPage heading={name} category={name} base={`/categories/${slug}`} posts={posts} />
