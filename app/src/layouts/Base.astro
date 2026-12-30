@@ -20,14 +20,15 @@ const { title, description = SITE.description, image, article = false, hasMermai
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 // 記事に画像が無ければ、サイトのアイコンを共有用の画像にする(Next.js 版と同じ)
 const shareImage = image ?? new URL('/favicon192x192.jpg', Astro.site).href;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+// ビルドでは /index.html や /tags.html の形で来るので、公開の URL(/ や /tags)にそろえる
+const here = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
+const canonical = new URL(here, Astro.site);
 const nav = [
   ['/', '記事', 'article'],
   ['/docs', 'docs', 'docs'],
   ['/tags', 'タグ', 'tag'],
   ['/search', '検索', 'search'],
 ];
-const here = Astro.url.pathname.replace(/(index)?\.html$/, '') || '/';
 const active = (href: string) => (href === '/' ? article || here === '/' || /^\/(pages|categories)\//.test(here) : here.startsWith(href));
 ---
 <!doctype html>
