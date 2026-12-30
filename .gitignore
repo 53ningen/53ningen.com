@@ -1,0 +1,8 @@
+app/node_modules/
+app/dist/
+.env
+.env.*
+.DS_Store
+app/.npmrc
+app/.astro/
+app/.work

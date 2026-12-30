@@ -1,0 +1,60 @@
+# 使い方は README.md。ホーム、認証情報、docker.sock は、マウントにも環境変数にも足さない
+x-base: &base
+  build:
+    context: .
+    args:
+      - NODE_IMAGE # 使うイメージは Dockerfile に書く。ここは一時的に差し替えるときの受け口
+  image: ${COMPOSE_PROJECT_NAME}-node
+  pull_policy: never # 同じ名前のイメージを Docker Hub に探しに行かせない
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=512m,mode=1777
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  mem_limit: 2g
+  pids_limit: 512
+  environment:
+    HOME: /tmp # ルートが読み取り専用なので、ツールの書き込み先を /tmp にする
+  volumes:
+    - ./app:/app # Mac のファイルで見せるのは app/ と、下の npmrc だけ
+    - ./npmrc:/app/.npmrc:ro # app/.npmrc で npm の設定をゆるめられないようにする
+    - node_modules:/app/node_modules
+    - npm_cache:/npm-cache
+
+services:
+  # パッケージの取得: docker compose run --rm npm ci
+  npm:
+    <<: *base
+    profiles: [tools]
+    entrypoint: [npm]
+    command: [--version]
+
+  # 外への通信なし: docker compose run --rm build
+  build:
+    <<: *base
+    profiles: [tools]
+    network_mode: none
+    command: [npm, run, build]
+
+  # 外への通信なし: docker compose run --rm test
+  test:
+    <<: *base
+    profiles: [tools]
+    network_mode: none
+    command: [npm, test]
+
+  # 開発サーバー: docker compose up dev(外への通信はできる)
+  dev:
+    <<: *base
+    command: [npm, run, dev]
+    environment:
+      HOME: /tmp
+      PORT: "3000"
+    ports:
+      - "${DEV_BIND:-127.0.0.1}:${DEV_PORT:-3100}:3000"
+
+volumes:
+  node_modules:
+  npm_cache:
