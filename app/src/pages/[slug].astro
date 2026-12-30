@@ -1,0 +1,40 @@
+---
+// 記事のページ。/<slug> で開く
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getPosts, formatDate, tagId, categoryId } from '../lib/content';
+import { categoryIcon } from '../lib/icons';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content, remarkPluginFrontmatter: fm } = await render(post);
+const hasMath = /\$[^$\n]+\$|\$\$/.test(post.body ?? '');
+---
+<Base title={post.data.title} description={post.data.description} image={post.data.thumbnail} article hasMermaid={fm.hasMermaid} hasTweet={fm.hasTweet} hasMath={hasMath} back={{ href: '/', label: '記事の一覧へ' }}>
+  <article class="panel page" data-pagefind-body>
+    <header class="article-head">
+      <div class="article-meta">
+        <a class="cat-icon" href={`/categories/${categoryId(post.data.category)}`} aria-label={`カテゴリ ${post.data.category}`} data-tip={post.data.category} data-pagefind-filter="カテゴリ[data-tip]"><Icon name={categoryIcon(post.data.category)} /></a>
+        <div class="meta">
+          <span data-pagefind-ignore><Icon name="published" size={16} /><span class="sr-only">公開</span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></span>
+          {post.data.updated && <span data-pagefind-ignore><Icon name="updated" size={16} /><span class="sr-only">更新</span><time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time></span>}
+          {post.data.tags.length > 0 && (
+            <span class="tags"><Icon name="tag" size={16} />{post.data.tags.map((t) => <a href={`/tags/${tagId(t)}`}>{t}</a>)}</span>
+          )}
+        </div>
+      </div>
+      <h1 data-pagefind-meta="title">{post.data.title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <nav class="neighbors" aria-label="前後の記事">
+    {newer && <a class="newer" href={`/${newer.id}`} rel="prev" aria-label={`新しい記事: ${newer.data.title}`}><Icon name="left" size={24} /><span>{newer.data.title}</span></a>}
+    {older && <a class="older" href={`/${older.id}`} rel="next" aria-label={`古い記事: ${older.data.title}`}><span>{older.data.title}</span><Icon name="right" size={24} /></a>}
+  </nav>
+</Base>

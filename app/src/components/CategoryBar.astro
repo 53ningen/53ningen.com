@@ -1,0 +1,22 @@
+---
+// 狭い画面で、記事の一覧の上に出すカテゴリの切り替え。広い画面では右の欄にあるので隠す
+import Icon from './Icon.astro';
+import { getPosts, categoriesOf } from '../lib/content';
+import { categoryIcon } from '../lib/icons';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+const posts = await getPosts();
+const items = [
+  { href: '/', name: 'すべて', icon: 'all', count: posts.length },
+  ...categoriesOf(posts).map((c) => ({ href: `/categories/${c.slug}`, name: c.name, icon: categoryIcon(c.name), count: c.posts.length })),
+];
+---
+<nav class="cat-bar" aria-label="カテゴリの切り替え">
+  {items.map((i) => (
+    <a href={i.href} aria-label={`${i.name} ${i.count} 本`} aria-current={i.name === (current ?? 'すべて') ? 'page' : undefined}>
+      <Icon name={i.icon} size={24} />
+      <small>{i.count}</small>
+    </a>
+  ))}
+</nav>

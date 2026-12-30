@@ -1,0 +1,103 @@
+---
+// どのページにも共通の外枠。図(Mermaid)と X の埋め込みのスクリプトは、それがあるページだけで読む
+import '../styles/site.css';
+import Aside from '../components/Aside.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../lib/site.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: boolean;
+  hasMermaid?: boolean;
+  hasTweet?: boolean;
+  hasMath?: boolean;
+  back?: { href: string; label: string }; // 狭い画面で、左上に出す戻る矢印の行き先
+  hasCategoryBar?: boolean; // 狭い画面でカテゴリの切り替えを上に出すページ。右の欄のカテゴリは隠す
+}
+const { title, description = SITE.description, image, article = false, hasMermaid = false, hasTweet = false, hasMath = false, back, hasCategoryBar = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+// 記事に画像が無ければ、サイトのアイコンを共有用の画像にする(Next.js 版と同じ)
+const shareImage = image ?? new URL('/favicon192x192.jpg', Astro.site).href;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const nav = [
+  ['/', '記事', 'article'],
+  ['/docs', 'docs', 'docs'],
+  ['/tags', 'タグ', 'tag'],
+  ['/search', '検索', 'search'],
+];
+const here = Astro.url.pathname.replace(/(index)?\.html$/, '') || '/';
+const active = (href: string) => (href === '/' ? article || here === '/' || /^\/(pages|categories)\//.test(here) : here.startsWith(href));
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon192x192.jpg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    {!image && <meta property="og:image:width" content="192" />}
+    {!image && <meta property="og:image:height" content="192" />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:site" content="@gomi_ningen" />
+    {hasMath && <link rel="stylesheet" href="/katex/katex.min.css" />}
+    {SITE.gaId && (
+      <script is:inline define:vars={{ gaId: SITE.gaId, host: Astro.site?.hostname }}>
+        // 手元や github.io での表示は数えないよう、本番のドメインだけで Google Analytics を読む
+        if (location.hostname === host) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', gaId);
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+          document.head.append(s);
+        }
+      </script>
+    )}
+  </head>
+  <body>
+    <header class:list={['site-head', back && 'has-back']}>
+      <div class="wrap head-row">
+        {back && <a class="icon-btn back" href={back.href} aria-label={back.label}><Icon name="left" /></a>}
+        <a class="site-title" href="/" aria-label="53ningen.com"><img src="/favicon192x192.jpg" alt="" width="32" height="32" /><span>53ningen.com</span></a>
+        <nav aria-label="サイトの中">
+          {nav.map(([href, label, icon]) => (
+            <a href={href} aria-label={label} aria-current={active(href) ? 'page' : undefined} data-tip={active(href) ? undefined : label}>
+              <span class="nav-icon"><Icon name={icon} /></span>
+              <span class="nav-label">{label}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <div class:list={['wrap', 'cols', hasCategoryBar && 'has-cat-bar']}>
+      <main>
+        <slot />
+      </main>
+      <Aside />
+    </div>
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>Copyright © 53ningen.com</span>
+        <a class="icon-btn" href="/rss.xml" aria-label="RSS" data-tip="RSS"><Icon name="rss" /></a>
+        <a class="icon-btn" href="https://github.com/53ningen" rel="noopener" target="_blank" aria-label="GitHub" data-tip="GitHub"><Icon name="github" size={20} /></a>
+        <a class="icon-btn" href="/privacy" aria-label="Privacy Policy" data-tip="Privacy Policy"><Icon name="privacy" /></a>
+      </div>
+    </footer>
+    {hasMermaid && <script src="../scripts/mermaid.ts"></script>}
+    {hasTweet && <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+  </body>
+</html>

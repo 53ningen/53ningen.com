@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { formatDate, tagId, categoryId, type Post } from '../lib/content';
+import { categoryIcon } from '../lib/icons';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ul class="post-list panel">
+  {posts.map(({ id, data }) => (
+    <li class="post-item">
+      <a class="cat-icon" href={`/categories/${categoryId(data.category)}`} aria-label={`カテゴリ ${data.category}`} data-tip={data.category}>
+        <Icon name={categoryIcon(data.category)} />
+      </a>
+      <div class="post-text">
+        <h2><a href={`/${id}`}>{data.title}</a></h2>
+        {data.description && <p>{data.description}</p>}
+        <div class="meta">
+          <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+          {data.tags.length > 0 && (
+            <span class="tags"><Icon name="tag" size={14} />{data.tags.map((t) => <a href={`/tags/${tagId(t)}`}>{t}</a>)}</span>
+          )}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>

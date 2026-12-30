@@ -1,0 +1,14 @@
+---
+// docs の階層を、入れ子のリストで描く(自分自身を呼んで下の階層を描く)
+interface TreeNode { id: string; name: string; doc?: { data: { title: string } }; children: TreeNode[] }
+interface Props { nodes: TreeNode[]; top?: boolean }
+const { nodes, top = false } = Astro.props;
+---
+<ul class={top ? 'doc-tree' : undefined}>
+  {nodes.map((n) => (
+    <li>
+      {n.doc ? <a href={`/docs/${n.id}`}>{n.doc.data.title}</a> : <span>{n.name}</span>}
+      {n.children.length > 0 && <Astro.self nodes={n.children} />}
+    </li>
+  ))}
+</ul>

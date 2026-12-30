@@ -1,0 +1,28 @@
+---
+// docs の一覧。フォルダーの階層を木のように並べる
+import Base from '../../layouts/Base.astro';
+import DocTree from '../../components/DocTree.astro';
+import { getDocs, type Doc } from '../../lib/content';
+
+const docs = await getDocs();
+type Node = { id: string; name: string; doc?: Doc; children: Node[] };
+const root: Node = { id: '', name: '', children: [] };
+for (const d of docs) {
+  let node = root;
+  d.id.split('/').forEach((part, i, all) => {
+    const id = all.slice(0, i + 1).join('/');
+    let child = node.children.find((c) => c.id === id);
+    if (!child) node.children.push((child = { id, name: part, children: [] }));
+    node = child;
+  });
+  node.doc = d;
+}
+---
+<Base title="docs">
+  <div class="panel page">
+  <h1 class="page-title">docs</h1>
+  <p class="lead">記事とは別に、テーマごとに続けて書き足しているメモです。</p>
+  <DocTree nodes={root.children} top />
+  </div>
+</Base>
+

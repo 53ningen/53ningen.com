@@ -1,0 +1,7 @@
+---
+// 線画のアイコン。飾りとして描くので、意味は親の aria-label か文字で伝える
+import { icons } from '../lib/icons';
+interface Props { name: string; size?: number }
+const { name, size = 22 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[name]} />

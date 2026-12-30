@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryBar from './CategoryBar.astro';
+import PostList from './PostList.astro';
+import Pager from './Pager.astro';
+import { getPosts } from '../lib/content';
+import { SITE } from '../lib/site.mjs';
+
+interface Props { page: number }
+const { page } = Astro.props;
+const all = await getPosts();
+const last = Math.ceil(all.length / SITE.perPage);
+const posts = all.slice((page - 1) * SITE.perPage, page * SITE.perPage);
+---
+<Base title={page > 1 ? `記事(${page} ページ目)` : undefined} hasCategoryBar>
+  <h1 class="sr-only">記事の一覧</h1>
+  <CategoryBar />
+  <PostList posts={posts} />
+  <Pager page={page} last={last} />
+</Base>

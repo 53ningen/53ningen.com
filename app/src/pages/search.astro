@@ -1,0 +1,20 @@
+---
+// サイト内検索。ビルドのあとに Pagefind が作った索引(/pagefind/)を、ブラウザーで引く。サーバーは要らない
+import Base from '../layouts/Base.astro';
+---
+<Base title="検索">
+  <div class="panel page">
+  <h1 class="page-title">検索</h1>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search" class="search-box"></div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      new PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder: '記事と docs を探す' } });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) setTimeout(() => { const i = document.querySelector('#search input'); if (i) { i.value = q; i.dispatchEvent(new Event('input')); } }, 50);
+    });
+  </script>
+  <noscript>検索には JavaScript が要ります。</noscript>
+  </div>
+</Base>
