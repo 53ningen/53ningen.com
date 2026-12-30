@@ -1,0 +1,18 @@
+---
+// タグとカテゴリの一覧(30 件ずつ)。1 ページ目は /tags/<番号>、2 ページ目からは /tags/<番号>/pages/<n>
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import Pager from './Pager.astro';
+import { groupPages, type Post } from '../lib/content';
+import { SITE } from '../lib/site.mjs';
+
+interface Props { heading: string; base: string; posts: Post[]; page?: number }
+const { heading, base, posts, page = 1 } = Astro.props;
+const shown = posts.slice((page - 1) * SITE.groupPerPage, page * SITE.groupPerPage);
+---
+<Base title={page > 1 ? `${heading}(${page} ページ目)` : heading}>
+  <h1 class="page-title">{heading}</h1>
+  <p class="lead">{posts.length} 本</p>
+  <PostList posts={shown} />
+  <Pager page={page} last={groupPages(posts)} base={base} />
+</Base>

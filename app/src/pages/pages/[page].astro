@@ -5,8 +5,9 @@ import { SITE } from '../../lib/site.mjs';
 
 export async function getStaticPaths() {
   const last = Math.ceil((await getPosts()).length / SITE.perPage);
-  return Array.from({ length: last - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+  return Array.from({ length: last }, (_, i) => ({ params: { page: String(i + 1) } }));
 }
 const page = Number(Astro.params.page);
+if (page === 1) return Astro.redirect('/', 301); // Next.js 版にあった URL
 ---
 <ListPage page={page} />

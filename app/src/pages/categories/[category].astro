@@ -1,14 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
+import GroupPage from '../../components/GroupPage.astro';
 import { getPosts, categoriesOf } from '../../lib/content';
 export async function getStaticPaths() {
-  return categoriesOf(await getPosts()).map((c) => ({ params: { category: c.slug }, props: c }));
+  return categoriesOf(await getPosts()).map((g) => ({ params: { category: g.slug }, props: g }));
 }
-const { name, posts } = Astro.props;
+const { name, slug, posts } = Astro.props;
 ---
-<Base title={name}>
-  <h1 class="page-title">{name}</h1>
-  <p class="lead">{posts.length} 本</p>
-  <PostList posts={posts} />
-</Base>
+<GroupPage heading={name} base={`/categories/${slug}`} posts={posts} />
