@@ -4,4 +4,11 @@ import Base from '../layouts/Base.astro';
 <Base title="ページが見つかりません">
   <h1 class="page-title">ページが見つかりません</h1>
   <p>URL が変わったか、記事を下げた可能性があります。<a href="/search">検索</a>か、<a href="/">記事の一覧</a>から探してください。</p>
+  <script is:inline>
+    // 末尾に / がある URL(WordPress のころの形)は、/ を外した URL へ送る
+    if (/.\/+$/.test(location.pathname)) {
+      const path = '/' + location.pathname.replace(/^\/+|\/+$/g, '');
+      if (path !== '/') location.replace(path + location.search + location.hash);
+    }
+  </script>
 </Base>

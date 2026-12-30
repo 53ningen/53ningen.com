@@ -6,6 +6,7 @@ import remarkMath from 'remark-math';
 import remarkCjkFriendly from 'remark-cjk-friendly';
 import rehypeKatex from 'rehype-katex';
 import remarkSite from './src/markdown/remark-site.mjs';
+import rehypeImageLink from './src/markdown/rehype-image-link.mjs';
 
 export default defineConfig({
   site: 'https://53ningen.com',
@@ -13,9 +14,11 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [sitemap()],
   markdown: {
+    // 引用符や ... を “ や … に変えない。書いたとおりに出す
+    smartypants: false,
     // remark-cjk-friendly: 「**強調**です」のように、日本語の中の ** が強調にならない CommonMark の決まりを直す
     remarkPlugins: [remarkCjkFriendly, remarkMath, remarkSite],
-    rehypePlugins: [rehypeKatex],
+    rehypePlugins: [rehypeKatex, rehypeImageLink],
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
       wrap: true,

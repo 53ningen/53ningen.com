@@ -1,5 +1,6 @@
 // TiDB から、公開中の記事と docs を Markdown に書き出す。下書き、非公開、しまった記事は書き出さない
 // タグとカテゴリの番号と名前の対応表も書き出す(URL の /tags/<番号> と /categories/<番号> に使う)
+// 注意: 書き出したあとに記事を直している(画像の URL など)。もう一度動かすと、その直しは消える
 // 使い方(リポジトリの直下で):
 //   set -a; . ~/.config/53ningen-com/db.env; set +a
 //   docker compose run --rm -e DATABASE_URL npm run export

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build && pagefind --site dist",
-    "preview": "astro preview --host 0.0.0.0 --port 3000",
+    "preview": "node scripts/preview-pages.mjs",
     "export": "node scripts/export-db.mjs"
   },
   "dependencies": {
