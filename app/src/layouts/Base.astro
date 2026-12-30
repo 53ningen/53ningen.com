@@ -52,6 +52,21 @@ const active = (href: string) => (href === '/' ? article || here === '/' || /^\/
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:site" content="@gomi_ningen" />
     {hasMath && <link rel="stylesheet" href="/katex/katex.min.css" />}
+    {SITE.gaId && (
+      <script is:inline define:vars={{ gaId: SITE.gaId, host: Astro.site?.hostname }}>
+        // 手元や github.io での表示は数えないよう、本番のドメインだけで Google Analytics を読む
+        if (location.hostname === host) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', gaId);
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+          document.head.append(s);
+        }
+      </script>
+    )}
   </head>
   <body>
     <header class:list={['site-head', back && 'has-back']}>
