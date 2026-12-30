@@ -1,0 +1,47 @@
+---
+// docs のページ。/docs/AWS/SQS のように、フォルダーの階層がそのまま URL になる
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getDocs, formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const docs = await getDocs();
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc, docs } }));
+}
+const { doc, docs } = Astro.props;
+const { Content, remarkPluginFrontmatter: fm } = await render(doc);
+const hasMath = /\$[^$\n]+\$|\$\$/.test(doc.body ?? '');
+// パンくず(上の階層)と、すぐ下の階層のページ
+const parts = doc.id.split('/');
+const crumbs = parts.slice(0, -1).map((_, i) => {
+  const id = parts.slice(0, i + 1).join('/');
+  return { id, title: docs.find((d) => d.id === id)?.data.title ?? parts[i] };
+});
+const children = docs.filter((d) => d.id.startsWith(`${doc.id}/`) && d.id.split('/').length === parts.length + 1);
+---
+<Base title={doc.data.title} hasMermaid={fm.hasMermaid} hasTweet={fm.hasTweet} hasMath={hasMath}>
+  <article data-pagefind-body>
+    <header class="article-head">
+      <nav class="crumbs" aria-label="docs の中の場所">
+        <a href="/docs">docs</a>
+        {crumbs.map((c) => <> › <a href={`/docs/${c.id}`}>{c.title}</a></>)}
+      </nav>
+      <h1 data-pagefind-meta="title">{doc.data.title}</h1>
+      <div class="meta">
+        {doc.data.date && <time datetime={doc.data.date.toISOString()}>{formatDate(doc.data.date)}</time>}
+        {doc.data.updated && <span>更新 {formatDate(doc.data.updated)}</span>}
+      </div>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    {children.length > 0 && (
+      <section>
+        <h2 class="page-title" style="font-size:1.1rem">この下のページ</h2>
+        <ul class="doc-tree">
+          {children.map((c) => <li><a href={`/docs/${c.id}`}>{c.data.title}</a></li>)}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>

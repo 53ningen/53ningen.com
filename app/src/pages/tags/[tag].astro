@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, tagsOf } from '../../lib/content';
+export async function getStaticPaths() {
+  return tagsOf(await getPosts()).map((t) => ({ params: { tag: t.slug }, props: t }));
+}
+const { name, posts } = Astro.props;
+---
+<Base title={`#${name}`}>
+  <h1 class="page-title">#{name}</h1>
+  <p class="lead">{posts.length} 本</p>
+  <PostList posts={posts} />
+</Base>

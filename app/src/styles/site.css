@@ -1,0 +1,134 @@
+/* サイト全体の見た目。外のフォントや CSS は読まない。明るい表示と暗い表示は、端末の設定に合わせる */
+:root {
+  --bg: #fcfcfa;
+  --panel: #ffffff;
+  --fg: #23241f;
+  --sub: #6b6a62;
+  --line: #e2e0d8;
+  --accent: #2f6fb0;
+  --accent-soft: #eaf1f9;
+  --code-bg: #f4f3ef;
+  --mark: #fff1b8;
+  --width: 760px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a;
+    --panel: #1f2023;
+    --fg: #e6e4de;
+    --sub: #a29f96;
+    --line: #34353a;
+    --accent: #7db4ec;
+    --accent-soft: #1f2a36;
+    --code-bg: #232428;
+    --mark: #5a4b12;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.85 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-underline-offset: .2em; }
+.wrap { max-width: var(--width); margin: 0 auto; padding: 0 20px; }
+
+/* 上の帯 */
+.site-head { border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 10; }
+.head-row { display: flex; align-items: center; gap: 16px; min-height: 56px; flex-wrap: wrap; }
+.site-title { font-weight: 800; font-size: 1.1rem; color: var(--fg); text-decoration: none; margin-right: auto; }
+.site-head nav { display: flex; gap: 4px; }
+.site-head nav a { color: var(--sub); text-decoration: none; padding: 4px 10px; border-radius: 999px; font-size: .92rem; }
+.site-head nav a[aria-current="page"] { color: var(--fg); background: var(--accent-soft); }
+main { padding-top: 28px; padding-bottom: 48px; min-height: 70vh; }
+
+/* 下の帯 */
+.site-foot { border-top: 1px solid var(--line); color: var(--sub); font-size: .85rem; padding: 20px 0 40px; }
+.site-foot .wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+.site-foot a { color: var(--sub); }
+
+/* 一覧 */
+.page-title { font-size: 1.5rem; line-height: 1.4; margin: 0 0 20px; }
+.lead { color: var(--sub); margin-top: -12px; }
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.post-item h2 { font-size: 1.12rem; line-height: 1.5; margin: 4px 0 6px; }
+.post-item h2 a { color: var(--fg); text-decoration: none; }
+.post-item h2 a:hover { color: var(--accent); }
+.post-item p { margin: 0; color: var(--sub); font-size: .92rem; line-height: 1.7; }
+.pin { font-size: .75rem; color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+/* 札(日付、カテゴリ、タグ) */
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--sub); font-size: .82rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.chip { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-decoration: none; font-size: .8rem; line-height: 1.8; }
+.chip.cat { background: none; border: 1px solid var(--line); color: var(--fg); }
+.chip small { color: var(--sub); margin-left: 4px; }
+
+/* ページ送り */
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; font-size: .92rem; }
+.pager span { color: var(--sub); }
+
+/* 記事 */
+.article-head { margin-bottom: 28px; }
+.article-head h1 { font-size: 1.7rem; line-height: 1.4; margin: 8px 0 12px; }
+.crumbs { font-size: .82rem; color: var(--sub); }
+.crumbs a { color: var(--sub); }
+.prose { font-size: 1rem; }
+.prose h1 { font-size: 1.45rem; margin: 2.2em 0 .8em; line-height: 1.4; }
+.prose h2 { font-size: 1.3rem; margin: 2.2em 0 .8em; padding-bottom: .3em; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.prose h3 { font-size: 1.12rem; margin: 1.8em 0 .6em; }
+.prose h4, .prose h5, .prose h6 { font-size: 1rem; margin: 1.5em 0 .5em; }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose table, .prose figure { margin: 0 0 1.2em; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: .2em; }
+.prose img { max-width: 100%; height: auto; border-radius: 4px; }
+.prose blockquote { margin-left: 0; padding: .2em 1em; border-left: 4px solid var(--line); color: var(--sub); }
+.prose blockquote.twitter-tweet { border-left-color: var(--accent); }
+.prose code { font: .88em/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+.prose pre { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: var(--code-bg) !important; border: 1px solid var(--line); line-height: 1.6; font-size: .88rem; }
+.prose pre code { padding: 0; background: none; font-size: 1em; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .92rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 6px 10px; }
+.prose th { background: var(--code-bg); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.prose iframe { max-width: 100%; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; }
+
+/* コードの色(Shiki)。暗い表示では、暗い側の色を使う */
+@media (prefers-color-scheme: dark) {
+  .astro-code, .astro-code span { color: var(--shiki-dark) !important; font-style: var(--shiki-dark-font-style) !important; font-weight: var(--shiki-dark-font-weight) !important; }
+}
+
+/* Mermaid の図。描く前の元の文は見せない */
+.mermaid-fig { margin: 0 0 1.4em; text-align: center; }
+.mermaid-fig figcaption { color: var(--sub); font-size: .82rem; margin-top: 4px; }
+pre.mermaid { margin: 0; padding: 8px 0; overflow-x: auto; background: none !important; border: 0; line-height: 1.4; font-size: 14px; text-align: center; }
+pre.mermaid:not([data-processed]) { visibility: hidden; min-height: 4em; }
+pre.mermaid svg { max-width: 100%; height: auto; }
+pre.mermaid.mermaid-wide { text-align: left; }
+
+/* docs */
+.doc-tree { list-style: none; padding-left: 0; }
+.doc-tree ul { list-style: none; padding-left: 1.2em; border-left: 1px solid var(--line); margin: 4px 0 8px .4em; }
+.doc-tree li { margin: 4px 0; }
+
+/* 検索(Pagefind の UI) */
+.search-box { --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--fg); --pagefind-ui-background: var(--panel); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--accent-soft); --pagefind-ui-font: inherit; }
+
+@media (max-width: 599px) {
+  body { font-size: 15.5px; }
+  .head-row { gap: 4px 12px; padding-top: 8px; padding-bottom: 8px; }
+  .site-head nav a { padding: 2px 8px; }
+  .article-head h1 { font-size: 1.4rem; }
+}
+
+/* 1 ページ目の、固定の記事 */
+.pinned { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+.pinned h2 { font-size: .82rem; color: var(--sub); margin: 0 0 4px; }
+.pinned ul { margin: 0; padding-left: 1.1em; font-size: .92rem; line-height: 1.75; }

@@ -1,0 +1,31 @@
+{
+  "name": "53ningen-com",
+  "private": true,
+  "type": "module",
+  "description": "53ningen.com(ゴミ人間.com)。Markdown の記事を Astro で静的サイトにする",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview --host 0.0.0.0 --port 3000",
+    "export": "node scripts/export-db.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "katex": "^0.19.4",
+    "mermaid": "^13.0.0",
+    "mysql2": "3.27.0",
+    "rehype-katex": "^7.0.1",
+    "remark-cjk-friendly": "^2.3.6",
+    "remark-math": "^6.0.0",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}

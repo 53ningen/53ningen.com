@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, categoriesOf } from '../../lib/content';
+export async function getStaticPaths() {
+  return categoriesOf(await getPosts()).map((c) => ({ params: { category: c.slug }, props: c }));
+}
+const { name, posts } = Astro.props;
+---
+<Base title={name}>
+  <h1 class="page-title">{name}</h1>
+  <p class="lead">{posts.length} 本</p>
+  <PostList posts={posts} />
+</Base>

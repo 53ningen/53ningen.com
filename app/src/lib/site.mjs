@@ -1,0 +1,9 @@
+// サイト全体で使う値
+export const SITE = {
+  title: 'ゴミ人間.com',
+  description: 'ウェブ界隈でエンジニアとして労働活動に励んでいる @gomi_ningen 個人のブログです',
+  author: '@gomi_ningen',
+  perPage: 10,
+  // パスだけの画像(![](uuid) など)の前に付ける置き場所。今のサイトと同じ。本番では static.53ningen.com にまとめる予定
+  imageBase: 'https://pub-9ce75b40ff094086882b2335720d311a.r2.dev',
+};

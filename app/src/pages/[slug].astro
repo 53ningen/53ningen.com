@@ -1,0 +1,38 @@
+---
+// 記事のページ。/<slug> で開く
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPosts, formatDate, tagId, categoryId } from '../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content, remarkPluginFrontmatter: fm } = await render(post);
+const hasMath = /\$[^$\n]+\$|\$\$/.test(post.body ?? '');
+---
+<Base title={post.data.title} description={post.data.description} image={post.data.thumbnail} article hasMermaid={fm.hasMermaid} hasTweet={fm.hasTweet} hasMath={hasMath}>
+  <article data-pagefind-body>
+    <header class="article-head">
+      <div class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.updated && <span>更新 {formatDate(post.data.updated)}</span>}
+        <a class="chip cat" href={`/categories/${categoryId(post.data.category)}`} data-pagefind-filter="カテゴリ">{post.data.category}</a>
+      </div>
+      <h1 data-pagefind-meta="title">{post.data.title}</h1>
+      {post.data.tags.length > 0 && (
+        <ul class="chips">
+          {post.data.tags.map((t) => <li><a class="chip" href={`/tags/${tagId(t)}`}>#{t}</a></li>)}
+        </ul>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <nav class="pager" aria-label="前後の記事">
+    {newer ? <a href={`/${newer.id}`}>← {newer.data.title}</a> : <span />}
+    {older ? <a href={`/${older.id}`}>{older.data.title} →</a> : <span />}
+  </nav>
+</Base>

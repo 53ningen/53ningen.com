@@ -1,0 +1,69 @@
+---
+// どのページにも共通の外枠。図(Mermaid)と X の埋め込みのスクリプトは、それがあるページだけで読む
+import '../styles/site.css';
+import { SITE } from '../lib/site.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: boolean;
+  hasMermaid?: boolean;
+  hasTweet?: boolean;
+  hasMath?: boolean;
+}
+const { title, description = SITE.description, image, article = false, hasMermaid = false, hasTweet = false, hasMath = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const nav = [
+  ['/', '記事'],
+  ['/docs', 'docs'],
+  ['/tags', 'タグ'],
+  ['/search', '検索'],
+];
+const here = Astro.url.pathname;
+const active = (href: string) => (href === '/' ? here === '/' || here.startsWith('/pages/') : here.startsWith(href));
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:site" content="@gomi_ningen" />
+    {hasMath && <link rel="stylesheet" href="/katex/katex.min.css" />}
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="site-title" href="/">{SITE.title}</a>
+        <nav aria-label="サイトの中">
+          {nav.map(([href, label]) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <a href="/rss.xml">RSS</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://github.com/53ningen" rel="noopener" target="_blank">GitHub</a>
+        <span>Copyright © 53ningen.com</span>
+      </div>
+    </footer>
+    {hasMermaid && <script src="../scripts/mermaid.ts"></script>}
+    {hasTweet && <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+  </body>
+</html>

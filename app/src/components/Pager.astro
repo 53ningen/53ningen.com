@@ -1,0 +1,13 @@
+---
+// 一覧のページ送り。1 ページ目は /、2 ページ目からは /pages/<n>(今のサイトと同じ URL)
+interface Props { page: number; last: number; base?: string }
+const { page, last, base = '' } = Astro.props;
+const href = (n: number) => (n === 1 ? base || '/' : `${base}/pages/${n}`);
+---
+{last > 1 && (
+  <nav class="pager" aria-label="ページ送り">
+    {page > 1 ? <a href={href(page - 1)}>← 新しい記事</a> : <span />}
+    <span>{page} / {last}</span>
+    {page < last ? <a href={href(page + 1)}>古い記事 →</a> : <span />}
+  </nav>
+)}
