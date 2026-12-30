@@ -10,7 +10,13 @@ import Base from '../layouts/Base.astro';
     // 末尾に / がある URL(WordPress のころの形)は、/ を外した URL へ送る
     if (/.\/+$/.test(location.pathname)) {
       const path = '/' + location.pathname.replace(/^\/+|\/+$/g, '');
-      if (path !== '/') location.replace(path + location.search + location.hash);
+      // フォルダーだけがある URL は、GitHub Pages が / を付けた URL へ戻すので、移すと止まらなくなる。
+      // 転送なしで開けると分かったときだけ移す
+      if (path !== '/') {
+        fetch(path, { method: 'HEAD', redirect: 'manual' })
+          .then((res) => { if (res.ok) location.replace(path + location.search + location.hash); })
+          .catch(() => {});
+      }
     }
   </script>
 </Base>

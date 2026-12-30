@@ -2,6 +2,7 @@
 // astro preview は、末尾に / がある URL に Astro 自身の 404 を返すので、サイトの 404.html の動きを確かめられない。
 // - /foo は foo、foo.html の順に探す
 // - /foo/ は foo/index.html だけを探す
+// - /foo のファイルが無く、foo フォルダーがあれば、/foo/ へ 301 で移す
 // - 無ければ 404.html を 404 で返す
 // 使い方: npm run preview
 import { createServer } from 'node:http';
@@ -23,10 +24,18 @@ function find(pathname) {
   return [p, `${p}.html`].find(isFile);
 }
 
+const isDir = (p) => p.startsWith(root + sep) && (statSync(p, { throwIfNoEntry: false })?.isDirectory() ?? false);
+
 createServer((req, res) => {
   let file;
   try {
-    file = find(decodeURIComponent(req.url.split('?')[0]));
+    const [path, query] = req.url.split('?');
+    const pathname = decodeURIComponent(path);
+    file = find(pathname);
+    if (!file && !pathname.endsWith('/') && isDir(join(root, pathname))) {
+      res.writeHead(301, { Location: `${path}/${query === undefined ? '' : `?${query}`}`, 'Cache-Control': 'no-store' });
+      return res.end();
+    }
   } catch {
     // 読めない URL は 404 にする
   }
