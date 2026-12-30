@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - astro # main に入れる前の確かめ用。main に入れたら消す
   workflow_dispatch:
 
 permissions: {}
