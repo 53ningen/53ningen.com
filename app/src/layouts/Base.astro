@@ -14,6 +14,8 @@ interface Props {
 }
 const { title, description = SITE.description, image, article = false, hasMermaid = false, hasTweet = false, hasMath = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+// 記事に画像が無ければ、サイトのアイコンを共有用の画像にする(Next.js 版と同じ)
+const shareImage = image ?? new URL('/favicon192x192.jpg', Astro.site).href;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const nav = [
   ['/', '記事'],
@@ -33,13 +35,17 @@ const active = (href: string) => (href === '/' ? here === '/' || here.startsWith
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon192x192.jpg" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <meta property="og:title" content={title ?? SITE.title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={image} />}
+    <meta property="og:image" content={shareImage} />
+    {!image && <meta property="og:image:width" content="192" />}
+    {!image && <meta property="og:image:height" content="192" />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:site" content="@gomi_ningen" />
     {hasMath && <link rel="stylesheet" href="/katex/katex.min.css" />}
   </head>
