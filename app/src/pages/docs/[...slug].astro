@@ -3,39 +3,43 @@
 import { render } from 'astro:content';
 import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
-import { getDocs, formatDate } from '../../lib/content';
+import { getDocs, formatDate, type Doc } from '../../lib/content';
 
 export async function getStaticPaths() {
   const docs = await getDocs();
-  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc, docs } }));
+  const pages = docs.map((doc) => ({ params: { slug: doc.id }, props: { id: doc.id, doc: doc as Doc | undefined, docs } }));
+  // 本文の無いフォルダー(/docs/読書メモ など)にも、下のページを並べるだけのページを作る。パンくずのリンク先になる
+  const ids = new Set(docs.map((d) => d.id));
+  const folders = new Set(docs.flatMap((d) => d.id.split('/').slice(0, -1).map((_, i, all) => all.slice(0, i + 1).join('/'))));
+  const folderPages = [...folders].filter((id) => !ids.has(id)).map((id) => ({ params: { slug: id }, props: { id, doc: undefined, docs } }));
+  return [...pages, ...folderPages];
 }
-const { doc, docs } = Astro.props;
-const { Content, remarkPluginFrontmatter: fm } = await render(doc);
-const hasMath = /\$[^$\n]+\$|\$\$/.test(doc.body ?? '');
+const { id, doc, docs } = Astro.props;
+const { Content, remarkPluginFrontmatter: fm } = doc ? await render(doc) : { Content: null, remarkPluginFrontmatter: {} };
+const hasMath = /\$[^$\n]+\$|\$\$/.test(doc?.body ?? '');
 // パンくず(上の階層)と、すぐ下の階層のページ
-const parts = doc.id.split('/');
+const parts = id.split('/');
+const title = doc?.data.title ?? parts.at(-1)!;
 const crumbs = parts.slice(0, -1).map((_, i) => {
   const id = parts.slice(0, i + 1).join('/');
   return { id, title: docs.find((d) => d.id === id)?.data.title ?? parts[i] };
 });
-const children = docs.filter((d) => d.id.startsWith(`${doc.id}/`) && d.id.split('/').length === parts.length + 1);
+const children = docs.filter((d) => d.id.startsWith(`${id}/`) && d.id.split('/').length === parts.length + 1);
 ---
-<Base title={doc.data.title} hasMermaid={fm.hasMermaid} hasTweet={fm.hasTweet} hasMath={hasMath} back={{ href: crumbs.length ? `/docs/${crumbs.at(-1).id}` : '/docs', label: '上の階層へ' }}>
-  <article class="panel page" data-pagefind-body>
+<Base title={title} hasMermaid={fm.hasMermaid} hasTweet={fm.hasTweet} hasMath={hasMath} back={{ href: crumbs.length ? `/docs/${crumbs.at(-1).id}` : '/docs', label: '上の階層へ' }}>
+  <article class="panel page" data-pagefind-body={doc ? true : undefined}>
     <header class="article-head">
       <nav class="crumbs" aria-label="docs の中の場所">
         <a class="crumb-top" href="/docs"><Icon name="docs" size={16} />docs</a>
         {crumbs.map((c) => <> › <a href={`/docs/${c.id}`}>{c.title}</a></>)}
       </nav>
-      <h1 data-pagefind-meta="title">{doc.data.title}</h1>
+      <h1 data-pagefind-meta="title">{title}</h1>
       <div class="meta">
-        {doc.data.date && <span data-pagefind-ignore><Icon name="published" size={16} /><span class="sr-only">公開</span><time datetime={doc.data.date.toISOString()}>{formatDate(doc.data.date)}</time></span>}
-        {doc.data.updated && <span data-pagefind-ignore><Icon name="updated" size={16} /><span class="sr-only">更新</span><time datetime={doc.data.updated.toISOString()}>{formatDate(doc.data.updated)}</time></span>}
+        {doc?.data.date && <span data-pagefind-ignore><Icon name="published" size={16} /><span class="sr-only">公開</span><time datetime={doc.data.date.toISOString()}>{formatDate(doc.data.date)}</time></span>}
+        {doc?.data.updated && <span data-pagefind-ignore><Icon name="updated" size={16} /><span class="sr-only">更新</span><time datetime={doc.data.updated.toISOString()}>{formatDate(doc.data.updated)}</time></span>}
       </div>
     </header>
-    <div class="prose">
-      <Content />
-    </div>
+    {Content && <div class="prose"><Content /></div>}
     {children.length > 0 && (
       <section class="children">
         <h2>この下のページ</h2>
