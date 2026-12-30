@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Uncategorized"
+  },
+  {
+    "id": 2,
+    "name": "Programming"
+  },
+  {
+    "id": 3,
+    "name": "Anime"
+  },
+  {
+    "id": 4,
+    "name": "Event"
+  },
+  {
+    "id": 5,
+    "name": "Physics"
+  },
+  {
+    "id": 6,
+    "name": "Travel"
+  },
+  {
+    "id": 7,
+    "name": "Blog"
+  }
+]
