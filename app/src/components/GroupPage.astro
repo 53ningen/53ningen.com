@@ -1,18 +1,26 @@
 ---
 // タグとカテゴリの一覧(30 件ずつ)。1 ページ目は /tags/<番号>、2 ページ目からは /tags/<番号>/pages/<n>
 import Base from '../layouts/Base.astro';
+import CategoryBar from './CategoryBar.astro';
+import Icon from './Icon.astro';
 import PostList from './PostList.astro';
 import Pager from './Pager.astro';
 import { groupPages, type Post } from '../lib/content';
+import { categoryIcon } from '../lib/icons';
 import { SITE } from '../lib/site.mjs';
 
-interface Props { heading: string; base: string; posts: Post[]; page?: number }
-const { heading, base, posts, page = 1 } = Astro.props;
+// category はカテゴリの一覧、無ければタグの一覧
+interface Props { heading: string; category?: string; base: string; posts: Post[]; page?: number }
+const { heading, category, base, posts, page = 1 } = Astro.props;
 const shown = posts.slice((page - 1) * SITE.groupPerPage, page * SITE.groupPerPage);
 ---
-<Base title={page > 1 ? `${heading}(${page} ページ目)` : heading}>
-  <h1 class="page-title">{heading}</h1>
-  <p class="lead">{posts.length} 本</p>
+<Base title={page > 1 ? `${heading}(${page} ページ目)` : heading} hasCategoryBar={!!category}>
+  {category && <CategoryBar current={category} />}
+  <div class="group-head">
+    <span class="cat-icon"><Icon name={category ? categoryIcon(category) : 'tag'} /></span>
+    <h1>{category ?? heading.replace(/^#/, '')}</h1>
+    <span>{posts.length} 本</span>
+  </div>
   <PostList posts={shown} />
   <Pager page={page} last={groupPages(posts)} base={base} />
 </Base>

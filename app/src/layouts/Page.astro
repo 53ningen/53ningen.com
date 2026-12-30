@@ -4,7 +4,7 @@ import Base from './Base.astro';
 const { frontmatter } = Astro.props;
 ---
 <Base title={frontmatter.title} hasMermaid={frontmatter.hasMermaid} hasTweet={frontmatter.hasTweet}>
-  <article class="prose">
+  <article class="prose panel page">
     <h1 class="page-title">{frontmatter.title}</h1>
     <slot />
   </article>

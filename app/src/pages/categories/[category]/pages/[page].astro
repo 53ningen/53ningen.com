@@ -7,4 +7,4 @@ export async function getStaticPaths() {
 const { name, slug, posts, page, redirect } = Astro.props;
 if (redirect) return Astro.redirect(`/categories/${slug}`, 301);
 ---
-<GroupPage heading={name} base={`/categories/${slug}`} posts={posts} page={page} />
+<GroupPage heading={name} category={name} base={`/categories/${slug}`} posts={posts} page={page} />

@@ -1,34 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import CategoryBar from './CategoryBar.astro';
 import PostList from './PostList.astro';
 import Pager from './Pager.astro';
-import { getPosts, categoriesOf } from '../lib/content';
+import { getPosts } from '../lib/content';
 import { SITE } from '../lib/site.mjs';
 
 interface Props { page: number }
 const { page } = Astro.props;
 const all = await getPosts();
-// 1 ページ目だけ、固定の記事(題名だけ)を一覧の上に出す
-const pinned = page === 1 ? all.filter((p) => p.data.pinned) : [];
 const last = Math.ceil(all.length / SITE.perPage);
 const posts = all.slice((page - 1) * SITE.perPage, page * SITE.perPage);
-const categories = categoriesOf(all);
 ---
-<Base title={page > 1 ? `記事(${page} ページ目)` : undefined}>
-  {page === 1 && (
-    <>
-      <p class="lead" style="margin-top:0">{SITE.description}</p>
-      <ul class="chips" style="margin-bottom:20px">
-        {categories.map((c) => <li><a class="chip cat" href={`/categories/${c.slug}`}>{c.name}<small>{c.posts.length}</small></a></li>)}
-      </ul>
-      {pinned.length > 0 && (
-        <section class="pinned" aria-label="固定の記事">
-          <h2>固定の記事</h2>
-          <ul>{pinned.map((p) => <li><a href={`/${p.id}`}>{p.data.title}</a></li>)}</ul>
-        </section>
-      )}
-    </>
-  )}
+<Base title={page > 1 ? `記事(${page} ページ目)` : undefined} hasCategoryBar>
+  <h1 class="sr-only">記事の一覧</h1>
+  <CategoryBar />
   <PostList posts={posts} />
   <Pager page={page} last={last} />
 </Base>

@@ -1,6 +1,7 @@
 ---
 // docs のページ。/docs/AWS/SQS のように、フォルダーの階層がそのまま URL になる
 import { render } from 'astro:content';
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { getDocs, formatDate } from '../../lib/content';
 
@@ -19,25 +20,25 @@ const crumbs = parts.slice(0, -1).map((_, i) => {
 });
 const children = docs.filter((d) => d.id.startsWith(`${doc.id}/`) && d.id.split('/').length === parts.length + 1);
 ---
-<Base title={doc.data.title} hasMermaid={fm.hasMermaid} hasTweet={fm.hasTweet} hasMath={hasMath}>
-  <article data-pagefind-body>
+<Base title={doc.data.title} hasMermaid={fm.hasMermaid} hasTweet={fm.hasTweet} hasMath={hasMath} back={{ href: crumbs.length ? `/docs/${crumbs.at(-1).id}` : '/docs', label: '上の階層へ' }}>
+  <article class="panel page" data-pagefind-body>
     <header class="article-head">
       <nav class="crumbs" aria-label="docs の中の場所">
-        <a href="/docs">docs</a>
+        <a class="crumb-top" href="/docs"><Icon name="docs" size={16} />docs</a>
         {crumbs.map((c) => <> › <a href={`/docs/${c.id}`}>{c.title}</a></>)}
       </nav>
       <h1 data-pagefind-meta="title">{doc.data.title}</h1>
       <div class="meta">
-        {doc.data.date && <time datetime={doc.data.date.toISOString()}>{formatDate(doc.data.date)}</time>}
-        {doc.data.updated && <span>更新 {formatDate(doc.data.updated)}</span>}
+        {doc.data.date && <span data-pagefind-ignore><Icon name="published" size={16} /><span class="sr-only">公開</span><time datetime={doc.data.date.toISOString()}>{formatDate(doc.data.date)}</time></span>}
+        {doc.data.updated && <span data-pagefind-ignore><Icon name="updated" size={16} /><span class="sr-only">更新</span><time datetime={doc.data.updated.toISOString()}>{formatDate(doc.data.updated)}</time></span>}
       </div>
     </header>
     <div class="prose">
       <Content />
     </div>
     {children.length > 0 && (
-      <section>
-        <h2 class="page-title" style="font-size:1.1rem">この下のページ</h2>
+      <section class="children">
+        <h2>この下のページ</h2>
         <ul class="doc-tree">
           {children.map((c) => <li><a href={`/docs/${c.id}`}>{c.data.title}</a></li>)}
         </ul>
