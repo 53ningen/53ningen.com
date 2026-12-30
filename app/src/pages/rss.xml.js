@@ -9,6 +9,7 @@ export async function GET(context) {
     title: SITE.title,
     description: SITE.description,
     site: context.site,
+    trailingSlash: false, // 末尾に / があると、GitHub Pages では 404 になる
     items: posts.map((p) => ({
       title: p.data.title,
       pubDate: p.data.date,
