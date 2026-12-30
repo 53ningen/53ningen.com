@@ -10,8 +10,6 @@ pinned: true
 
 firewalld については別記事 [RHEL7 系の Firewall 設定](https://53ningen.com/rhel7-firewalld) にまとめた。
 
-[amazon template=wishlist&asin=4774184268]
-
 <h2>NetworkManger とは</h2>
 
 <h3>ドキュメント</h3>
@@ -326,5 +324,3 @@ SYNOPSIS
        OPTIONS := { -V[ersion] | -h[uman-readable] | -s[tatistics] | -d[etails] | -r[esolve] | -iec | -f[amily] { inet | inet6 | ipx | dnet | link } | -4 | -6 | -I | -D | -B | -0 | -l[oops] { maxi‐
                mum-addr-flush-attempts } | -o[neline] | -rc[vbuf] [size] | -t[imestamp] | -ts[hort] | -n[etns] name | -a[ll] }
 ```
-
-[amazon template=wishlist&asin=4774184268]

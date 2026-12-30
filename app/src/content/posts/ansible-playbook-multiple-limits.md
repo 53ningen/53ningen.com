@@ -9,5 +9,3 @@ ansible-playbook コマンドで limit を複数指定したい場合はカン�
 ```
 ansible-playbook -i ./prod --limit gomi-web01,gomi-web02,gomi-web03 ./web.yml
 ```
-
-[amazon template=wishlist&asin=4295003271]

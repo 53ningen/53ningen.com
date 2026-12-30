@@ -29,5 +29,3 @@ rsync -ahv --size-only --stats $src $dest
 - 転送サイズが、作業想定よりも大きかったり小さかったりすることを確認することにより作業ミスを早期発見できる
 
 他にも何かあれば追記していく
-
-[amazon template=wishlist&asin=4774184268]

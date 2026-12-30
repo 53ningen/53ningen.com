@@ -182,5 +182,3 @@ Inode Pathname
 - [はじめての OS コードリーディング](https://amzn.to/2HimNoq)
 - [Linux カーネル Hacks](https://amzn.to/2qxcC57)
 - [情報科学類 オペレーティングシステム II ファイルシステム](http://www.coins.tsukuba.ac.jp/~yas/coins/os2-2011/2012-02-28/)
-
-[amazon template=wishlist&asin=4774154644]

@@ -21,8 +21,6 @@ tags: ["ラムダ計算"]
 
 <p>またλx.x+y についてx は束縛されているといい y は自由であるといいます．</p>
 
-<p>[amazon template=wishlist&asin=4781911358]</p>
-
 <h1>型なしラムダ計算（lambda calculus）</h1>
 
 <h2>ラムダ式の構文</h2>
@@ -75,5 +73,3 @@ tags: ["ラムダ計算"]
 <p>その他 <a href="http://www.kb.ecei.tohoku.ac.jp/~sumii/class/keisanki-software-kougaku-2005/lambda.pdf">この資料</a> が結構良い感じにまとまっています</p>
 
 あと以下の本あたりがわかりやすくておすすめです。
-
-[amazon template=wishlist&asin=487311697X]

@@ -372,5 +372,3 @@ URL: https://redirect.53ningen.com/aws/%s
     </RoutingRule>
 </RoutingRules>
 ```
-
-[amazon template=wishlist&asin=4797392568]

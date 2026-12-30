@@ -68,5 +68,3 @@ XBM Support => enabled
 Directive => Local Value => Master Value
 gd.jpeg_ignore_warning => 1 => 1
 ```
-
-[amazon template=wishlist&asin=4774144371]

@@ -193,7 +193,7 @@ Connect ボタンを押すと必要な諸々の設定が始まり、接続が完
 
 単体のシミュレータだとよくわからん状態になるので、動画をご覧ください。
 
-[video width="640" height="360" m4v="https://static.53ningen.com/wp-content/uploads/2019/04/23013339/iot.m4v"][/video]
+<video controls preload="metadata" width="640" height="360" src="https://static.53ningen.com/wp-content/uploads/2019/04/23013339/iot.m4v"></video>
 
 Publish と Subscribe をタブで切り替えられます。Subscriber は Publisher からのメッセージを受信してスライドバーが連動する簡単なデモアプリケーションになっています。
 

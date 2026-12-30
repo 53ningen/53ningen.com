@@ -17,7 +17,6 @@ tags: ["LinuxKernel", "C言語", "Linux"]
 
 以下では独自カーネルモジュールを作成してみる
 
-[amazon template=wishlist&asin=4873115019]
 
 ## 環境と準備
 

@@ -127,5 +127,3 @@ public (active)
 ### 情報ソース
 
 - [firewall-cmd コマンドラインツールを使用したファイアウォールの設定](https://access.redhat.com/documentation/ja-jp/red_hat_enterprise_linux/7/html/security_guide/sec-using_firewalls)
-
-[amazon template=wishlist&asin=4774184268]

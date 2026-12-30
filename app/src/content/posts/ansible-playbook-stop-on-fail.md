@@ -13,5 +13,3 @@ tags: ["ansible"]
 ```
 max_fail_percentage: 0
 ```
-
-[amazon template=wishlist&asin=B06XRSF9HX]
